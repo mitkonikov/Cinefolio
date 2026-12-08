@@ -10,7 +10,7 @@ The built-in editor lets you add films, link to external videos or upload your o
 
 ## Run locally
 
-Install Go 1.27.4 and Node.js 24, the versions used by this project’s release build. Run these commands from the repository root in an interactive terminal.
+Install Go 1.27.5 and Node.js 24, the versions used by this project’s release build. Run these commands from the repository root in an interactive terminal.
 
 ```sh
 npm --prefix frontend ci
