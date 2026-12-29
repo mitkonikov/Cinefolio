@@ -3,6 +3,7 @@ package httpapi
 import (
 	"errors"
 	"net/http"
+	"net/url"
 	"os"
 	"path"
 	"strings"
@@ -31,7 +32,9 @@ func static(directory string) http.Handler {
 		if info.IsDir() {
 			file.Close()
 			if !strings.HasSuffix(r.URL.Path, "/") {
-				http.Redirect(w, r, r.URL.Path+"/", http.StatusPermanentRedirect)
+				// Build the redirect from the canonical local path so it stays on this origin.
+				location := url.URL{Path: strings.TrimSuffix(name, "/") + "/"}
+				http.Redirect(w, r, location.EscapedPath(), http.StatusPermanentRedirect)
 				return
 			}
 			file, err = files.Open(path.Join(name, "index.html"))
